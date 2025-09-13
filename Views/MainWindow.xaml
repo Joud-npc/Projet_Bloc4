@@ -1,0 +1,40 @@
+﻿<Window x:Class="Projet_Bloc4.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Projet_Bloc4.ViewModels"
+        Title="Annuaire - Projet Bloc4" Height="600" Width="1000"
+        KeyDown="Window_KeyDown"
+        >
+    <Window.DataContext>
+        <!-- DataContext sera défini en code-behind via DI pour utiliser les services -->
+    </Window.DataContext>
+
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10" VerticalAlignment="Top">
+            <TextBox Width="300" Margin="0,0,8,0"
+                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     PlaceholderText="Rechercher par nom (partiel)..." />
+            <Button Content="Rechercher" Command="{Binding SearchCommand}" Width="100"/>
+            <Button Content="Refresh" Command="{Binding RefreshCommand}" Width="80" Margin="8,0,0,0"/>
+            <TextBlock Text="(Appuyer Ctrl+Shift+A pour panneau admin)" Margin="16,6,0,0" Foreground="Gray"/>
+        </StackPanel>
+
+        <DataGrid ItemsSource="{Binding Employees}" AutoGenerateColumns="False" 
+                  IsReadOnly="True" SelectionMode="Single" Margin="0,10,0,0"
+                  CanUserSortColumns="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                <DataGridTextColumn Header="Nom" Binding="{Binding LastName}" />
+                <DataGridTextColumn Header="Prénom" Binding="{Binding FirstName}" />
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}" />
+                <DataGridTextColumn Header="Tel mobile" Binding="{Binding PhoneMobile}" />
+                <DataGridTextColumn Header="Service" Binding="{Binding Service.Name}" />
+                <DataGridTextColumn Header="Site" Binding="{Binding Site.City}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StatusBar DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <TextBlock Text="{Binding StatusMessage}" />
+        </StatusBar>
+    </DockPanel>
+</Window>
